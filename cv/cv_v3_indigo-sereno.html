@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV Fabrizio Baralla</title>
+<style>
+  :root {
+    --ink: #3a3768;
+    --accent: #6c63cf;
+    --accent2: #9d93ee;
+    --accent-deep: #5a51ba;
+    --soft: #f0eefb;
+    --soft-border: #d9d4f2;
+    --side-bg: #f5f4fb;
+    --track: #e8e6f3;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { font-family:'Segoe UI','Inter','Helvetica Neue',Arial,sans-serif; color:#2b2b2b; background:#e9e9e9; }
+  .page {
+    width:210mm; height:297mm; margin:0 auto; background:#fff;
+    display:flex; flex-direction:column; overflow:hidden; position:relative;
+  }
+  @media print {
+    body { background:none; }
+    .page { page-break-after:auto; margin:0; }
+  }
+
+  /* ---------- HEADER ---------- */
+  .topbar { height:6px; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+  header { background:var(--ink); color:#fff; padding:18px 38px 0; }
+  .head-main { display:flex; align-items:flex-start; gap:20px; }
+  .monogram {
+    width:68px; height:68px; border-radius:16px; flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent2),var(--accent));
+    display:flex; align-items:center; justify-content:center;
+    font-size:26px; font-weight:800; color:#fff; letter-spacing:1px;
+    box-shadow:0 6px 18px rgba(0,0,0,.25);
+  }
+  .head-txt h1 { font-size:28px; font-weight:800; letter-spacing:.3px; margin-bottom:3px; }
+  .subtitle { font-size:11.5px; font-weight:600; color:#e8e8e8; margin-bottom:7px; }
+  .subtitle b { color:var(--accent2); }
+  .subtitle .dot { color:var(--accent2); font-weight:800; }
+  .head-desc { font-size:9.6px; line-height:1.45; color:#cfcfcf; max-width:620px; }
+  .contact {
+    display:flex; gap:24px; align-items:center; padding:10px 0 12px; margin-top:10px;
+    border-top:1px solid rgba(255,255,255,.12);
+    font-size:9.2px; color:#e4e4e4;
+  }
+  .contact span { display:flex; align-items:center; gap:6px; }
+  .contact svg { width:11px; height:11px; stroke:var(--accent2); fill:none; stroke-width:2; flex:0 0 auto; }
+
+  /* ---------- BODY ---------- */
+  .body { flex:1; display:flex; min-height:0; }
+  .main { flex:1; padding:16px 22px 12px 38px; }
+  aside { width:62mm; flex:0 0 auto; background:var(--side-bg); padding:16px 18px; }
+
+  .sec { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .sec .ico {
+    width:19px; height:19px; border-radius:6px; flex:0 0 auto;
+    background:linear-gradient(135deg,var(--accent2),var(--accent));
+    display:flex; align-items:center; justify-content:center;
+  }
+  .sec .ico svg { width:11px; height:11px; stroke:#fff; fill:none; stroke-width:2.2; }
+  .sec h2 { font-size:11.5px; font-weight:800; letter-spacing:1.5px; color:#1c1c1c; }
+
+  .profile { font-size:9.2px; line-height:1.5; color:#3d3d3d; margin-bottom:12px; }
+  .profile b { color:#1c1c1c; }
+
+  /* experience */
+  .xp { position:relative; padding-left:16px; margin-bottom:10px; }
+  .xp::before {
+    content:''; position:absolute; left:0; top:4px; width:7px; height:7px;
+    border-radius:50%; background:var(--accent);
+    box-shadow:0 0 0 3px var(--soft);
+  }
+  .xp-head { display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+  .xp-head h3 { font-size:10.8px; font-weight:700; color:#1c1c1c; }
+  .xp-head h3 small { font-weight:500; color:#6b6b6b; font-size:8.8px; }
+  .date { font-size:8.2px; font-weight:600; color:#666; background:#f0efee; border-radius:20px; padding:2px 9px; white-space:nowrap; }
+  .company { font-size:9.2px; font-weight:600; color:var(--accent-deep); margin:1px 0 4px; }
+  .xp p, .xp li { font-size:8.8px; line-height:1.45; color:#4a4a4a; }
+  .xp ul { list-style:none; margin-top:2px; }
+  .xp li { position:relative; padding-left:11px; margin-bottom:2.5px; }
+  .xp li::before { content:''; position:absolute; left:0; top:5px; width:4.5px; height:4.5px; border-radius:50%; background:var(--accent2); }
+  .xp b { color:#222; }
+
+  .hl {
+    background:var(--soft); border:1px solid var(--soft-border); border-radius:9px;
+    padding:7px 11px; margin:5px 0 6px; font-size:8.9px; line-height:1.45; color:#4a4a4a;
+    display:flex; gap:8px; align-items:flex-start;
+  }
+  .hl svg { width:13px; height:13px; stroke:var(--accent-deep); fill:none; stroke-width:2; flex:0 0 auto; margin-top:1px; }
+  .hl b { color:#222; }
+  .badge {
+    display:inline-block; background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#fff; font-size:7.2px; font-weight:800; letter-spacing:.8px;
+    border-radius:20px; padding:2.5px 9px; vertical-align:1px; white-space:nowrap;
+  }
+
+  /* ---------- PROJECTS GRID ---------- */
+  .projects { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .card {
+    background:#faf9f7; border-radius:9px; border-left:3px solid var(--accent);
+    padding:9px 11px;
+  }
+  .card h3 { font-size:9.6px; font-weight:700; color:#1c1c1c; margin-bottom:3px; }
+  .card p { font-size:8.4px; line-height:1.45; color:#4a4a4a; margin-bottom:6px; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; }
+  .tag {
+    font-size:6.8px; font-weight:800; letter-spacing:.5px; color:var(--accent-deep);
+    border:1px solid var(--soft-border); background:var(--soft);
+    border-radius:20px; padding:2.5px 8px;
+  }
+
+  /* ---------- SIDEBAR ---------- */
+  .sb-sec { margin-bottom:13px; }
+  .datum { margin-bottom:6px; }
+  .datum .lbl { font-size:7.4px; font-weight:700; letter-spacing:1.1px; color:#8a8a8a; }
+  .datum .val { font-size:9px; color:#2f2f2f; margin-top:1px; }
+
+  .skill { margin-bottom:7px; }
+  .skill .row { display:flex; justify-content:space-between; align-items:baseline; }
+  .skill .name { font-size:8.8px; font-weight:600; color:#2c2c2c; }
+  .skill .lvl { font-size:7.6px; color:#7a7a7a; }
+  .bar { height:4px; background:var(--track); border-radius:4px; margin-top:2.5px; overflow:hidden; }
+  .bar i { display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,var(--accent),var(--accent2)); }
+
+  .chips { display:flex; flex-wrap:wrap; gap:4.5px; }
+  .chip {
+    font-size:8px; font-weight:600; color:#3d3d3d; background:#fff;
+    border:1px solid #e2ddd8; border-radius:20px; padding:3.5px 9px;
+  }
+  .chip.dk { background:var(--ink); color:#fff; border-color:var(--ink); }
+
+  .lang { margin-bottom:7px; }
+  .lang .row { display:flex; justify-content:space-between; align-items:baseline; }
+  .lang .name { font-size:8.8px; font-weight:600; color:#2c2c2c; }
+  .lang .lvl { font-size:7.4px; color:#7a7a7a; }
+  .dots { display:flex; gap:4px; margin-top:3px; }
+  .dots i { width:6.5px; height:6.5px; border-radius:50%; background:var(--accent); }
+  .dots i.h { opacity:.45; }
+  .dots i.e { background:#ddd6d0; }
+
+  .edu { margin-bottom:7px; }
+  .edu .t { font-size:8.8px; font-weight:700; color:#222; line-height:1.3; }
+  .edu .i { font-size:8px; color:#6f6f6f; margin-top:1px; }
+  .edu .i b { color:var(--accent-deep); font-weight:700; }
+
+  footer {
+    background:var(--ink); color:#d8d8d8; font-size:8.4px;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:10px 38px;
+  }
+  footer b { color:var(--accent2); letter-spacing:.7px; font-weight:800; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="topbar"></div>
+  <header>
+    <div class="head-main">
+      <div class="monogram">FB</div>
+      <div class="head-txt">
+        <h1>Fabrizio Baralla</h1>
+        <div class="subtitle">Operador <b>Mercado Libre 360°</b> <span class="dot">·</span> <b>Meta &amp; Google Ads</b> <span class="dot">·</span> <b>CRO</b> <span class="dot">·</span> <b>Desarrollo web &amp; IA</b></div>
+        <div class="head-desc">Operador de Mercado Libre 360°: manejo cuentas de punta a punta y las llevo de reputación en rojo a MercadoLíder Platinum. Mi motor: análisis y resolución de problemas codo a codo con la IA, campañas en Meta y Google, y desarrollo de webs y herramientas que potencian la operación.</div>
+      </div>
+    </div>
+    <div class="contact">
+      <span><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>fabriziobaralla.aec@gmail.com</span>
+      <span><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.8a2 2 0 0 1-.4 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>+54 9 11 3424-1062</span>
+      <span><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>CABA, Buenos Aires, Argentina</span>
+      <span><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-13h4v2"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>linkedin.com/in/fabriziobaralla</span>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="main">
+      <div class="sec">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h2>PERFIL PROFESIONAL</h2>
+      </div>
+      <p class="profile">Hago <b>todo lo que una cuenta de Mercado Libre necesita</b>: estrategia, publicaciones y SEO interno, Mercado Ads, reputación, postventa, Full/logística, registro de marca y rentabilidad por publicación. Con esa <b>gestión 360°</b> llevé la cuenta de Grupo Vargas de una reputación <b>en rojo</b> a <b>MercadoLíder Platinum</b>. Mi diferencial es el <b>manejo experto de la IA</b>: analizo y resuelvo problemas <b>trabajando codo a codo con ella</b>, y la aplico a cada aspecto del trabajo —datos, operación, contenido, automatización, desarrollo y decisiones—. Completo el circuito creando y optimizando <b>campañas en Meta y Google Ads</b>, trabajando la <b>optimización de la tasa de conversión (CRO)</b> del sitio, y desarrollando <b>sitios web y aplicaciones internas</b>: calculadoras de pricing, paneles y automatizaciones que conectan el ERP con los canales de venta. Todo sobre una base de <b>+14 años</b> en administración y mejora continua (Kaizen, 5S, PDCA): perfil resolutivo, ordenado y enfocado 100% en vender con margen.</p>
+
+      <div class="sec">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+        <h2>EXPERIENCIA PROFESIONAL</h2>
+      </div>
+
+      <div class="xp">
+        <div class="xp-head"><h3>Líder de E-commerce · Operador Mercado Libre 360°</h3><span class="date">2024 · Actualidad</span></div>
+        <div class="company">Grupo Vargas — Vargas R. S.R.L.</div>
+        <div class="hl">
+          <svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>
+          <div>Llevé la cuenta de Mercado Libre de una reputación <b>en rojo</b> a <b>MercadoLíder Platinum</b>, con gestión 360° y planificación probada.&nbsp; <span class="badge">MERCADOLÍDER PLATINUM</span></div>
+        </div>
+        <ul>
+          <li><b>Operación Mercado Libre 360°:</b> manejo integral de la cuenta —estrategia, alta y optimización de publicaciones, SEO interno, categorías, promociones, reputación y postventa, Full/logística y registro de marca—; de reputación en rojo a MercadoLíder Platinum.</li>
+          <li><b>Análisis y resolución de problemas con IA (Claude Code):</b> manejo experto de la IA aplicada a todo el trabajo —análisis de datos, operación, contenido, automatización, desarrollo y toma de decisiones—.</li>
+          <li><b>Publicidad y rentabilidad:</b> creación y optimización de campañas en <b>Mercado Ads, Meta (Facebook/Instagram) y Google Ads</b>, con análisis de competencia y precios y control de costos y márgenes por publicación.</li>
+          <li><b>Optimización de conversión (CRO):</b> análisis del embudo y mejora de fichas, textos y experiencia de compra para subir la tasa de conversión del sitio, potenciado con IA.</li>
+          <li><b>Desarrollo de webs y aplicaciones internas:</b> calculadoras de pricing, paneles y dashboards, y automatizaciones que conectan el ERP (DUX) con los canales de venta.</li>
+          <li><b>Coordinación de operaciones y producción:</b> corte, costura, grabado y empaque gestionados con <b>Notion</b> y tableros visuales.</li>
+        </ul>
+      </div>
+
+      <div class="xp">
+        <div class="xp-head"><h3>Consultor / Asesor en Mejora Continua <small>(Part Time)</small></h3><span class="date">2023 · Actualidad</span></div>
+        <div class="company">AEC Consulting</div>
+        <p>Optimización de procesos para mejorar productividad, calidad y plazos de entrega con modelos de excelencia de gestión. Implementación de sistemas de mejora continua sostenibles y capacitación de equipos.</p>
+      </div>
+
+      <div class="xp">
+        <div class="xp-head"><h3>Responsable de Facturación, Créditos y Cobranzas</h3><span class="date">2016 · 2023</span></div>
+        <div class="company">Larocca Neumáticos</div>
+        <p>Encargado del departamento en una de las principales importadoras de neumáticos del país. Liderazgo de un <b>equipo de 4 personas</b>: facturación, cobranzas, conciliación de cuentas, pago a proveedores y análisis de crédito.</p>
+      </div>
+
+      <div class="xp">
+        <div class="xp-head"><h3>Trayectoria previa en administración &amp; salud</h3><span class="date">2009 · 2016</span></div>
+        <div class="company">Farmacia Gran Ferrari (La Santé!) · Cover Salud · Inst. Quirúrgico del Callao y más</div>
+        <p>Roles administrativos y de farmacia hospitalaria: facturación electrónica, cuentas corrientes, fondos fijos, convenios, inventario y atención al cliente. Sistemas Tango Gestión, Sifaco y Ral Pharma.</p>
+      </div>
+
+      <div class="sec" style="margin-top:12px">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h2>PROYECTOS DESTACADOS</h2>
+      </div>
+      <div class="projects">
+        <div class="card">
+          <h3>Automatización de precios proveedor USD → ERP</h3>
+          <p>Motor de pesificación (dólar oficial en vivo) que actualiza el catálogo y publica precios en Tienda Nube y 4 listas de Mercado Libre vía API de DUX, con panel de aprobación previo. Hecho con IA.</p>
+          <div class="tags"><span class="tag">DUX API</span><span class="tag">APPS SCRIPT</span><span class="tag">SUPABASE</span><span class="tag">IA</span></div>
+        </div>
+        <div class="card">
+          <h3>Calculadoras de pricing para marketplaces</h3>
+          <p>Apps de cálculo de precio de publicación para Tienda Nube (SiPago) y Mercado Libre, calibradas contra los simuladores oficiales: comisiones, IVA, cuotas y envío.</p>
+          <div class="tags"><span class="tag">PRICING</span><span class="tag">MERCADO LIBRE</span><span class="tag">TIENDA NUBE</span><span class="tag">APPS INTERNAS</span></div>
+        </div>
+        <div class="card">
+          <h3>Turnero web de reservas para cliente</h3>
+          <p>App web para reserva de turnos con panel de administración, pago por transferencia con comprobante e integración con Google Calendar.</p>
+          <div class="tags"><span class="tag">DESARROLLO WEB</span><span class="tag">SUPABASE</span><span class="tag">GOOGLE CALENDAR</span></div>
+        </div>
+        <div class="card">
+          <h3>Asistente propio por WhatsApp con IA</h3>
+          <p>Asistente personal que corre en mi PC y opera por WhatsApp: consulto datos, genero informes y disparo tareas por chat, con la IA resolviendo en el momento e integrada a los sistemas de trabajo.</p>
+          <div class="tags"><span class="tag">IA</span><span class="tag">WHATSAPP</span><span class="tag">AUTOMATIZACIÓN</span></div>
+        </div>
+      </div>
+    </div>
+
+    <aside>
+      <div class="sb-sec">
+        <div class="sec">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <h2>DATOS</h2>
+        </div>
+        <div class="datum"><div class="lbl">EDAD</div><div class="val">36 años · 22/03/1990</div></div>
+        <div class="datum"><div class="lbl">NACIONALIDAD</div><div class="val">Argentina</div></div>
+        <div class="datum"><div class="lbl">DISPONIBILIDAD</div><div class="val">Inmediata · Híbrido / Remoto</div></div>
+      </div>
+
+      <div class="sb-sec">
+        <div class="sec">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg></div>
+          <h2>APTITUDES CLAVE</h2>
+        </div>
+        <div class="skill"><div class="row"><span class="name">Mercado Libre 360°</span><span class="lvl">Experto</span></div><div class="bar"><i style="width:97%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">Análisis + IA (Claude Code)</span><span class="lvl">Avanzado</span></div><div class="bar"><i style="width:90%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">Meta &amp; Google Ads</span><span class="lvl">Avanzado</span></div><div class="bar"><i style="width:84%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">Optimización conversión (CRO)</span><span class="lvl">Avanzado</span></div><div class="bar"><i style="width:84%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">Desarrollo web &amp; apps internas</span><span class="lvl">Avanzado</span></div><div class="bar"><i style="width:84%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">Excel / Power BI</span><span class="lvl">Avanzado</span></div><div class="bar"><i style="width:86%"></i></div></div>
+        <div class="skill"><div class="row"><span class="name">Mejora continua (Kaizen, 5S)</span><span class="lvl">Avanzado</span></div><div class="bar"><i style="width:85%"></i></div></div>
+      </div>
+
+      <div class="sb-sec">
+        <div class="sec">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+          <h2>HERRAMIENTAS &amp; SISTEMAS</h2>
+        </div>
+        <div class="chips">
+          <span class="chip dk">Mercado Libre</span><span class="chip dk">Mercado Ads</span><span class="chip dk">Meta Ads</span>
+          <span class="chip dk">Google Ads</span><span class="chip dk">Claude Code (IA)</span>
+          <span class="chip">Tienda Nube</span><span class="chip">DUX Software</span><span class="chip">Power BI</span>
+          <span class="chip">Notion</span><span class="chip">Supabase</span><span class="chip">Lovable</span>
+          <span class="chip">Apps Script</span><span class="chip">Tango Gestión</span>
+        </div>
+      </div>
+
+      <div class="sb-sec">
+        <div class="sec">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></svg></div>
+          <h2>IDIOMAS</h2>
+        </div>
+        <div class="lang"><div class="row"><span class="name">Español</span><span class="lvl">Nativo</span></div><div class="dots"><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="lang"><div class="row"><span class="name">Inglés</span><span class="lvl">Intermedio (oral y escrito)</span></div><div class="dots"><i></i><i></i><i></i><i class="h"></i><i class="e"></i></div></div>
+      </div>
+
+      <div class="sb-sec">
+        <div class="sec">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+          <h2>FORMACIÓN</h2>
+        </div>
+        <div class="edu"><div class="t">Desarrollo Web · Power BI · Análisis de Datos en Excel</div><div class="i">CoderHouse — <b>Graduado / En curso</b></div></div>
+        <div class="edu"><div class="t">Gestión de Proyectos</div><div class="i">Educación IT</div></div>
+        <div class="edu"><div class="t">Agente de Propaganda Médica</div><div class="i">Universidad Favaloro — <b>Posgrado · Graduado</b></div></div>
+        <div class="edu"><div class="t">Programador Office Full</div><div class="i">Instituto Argentino de Computación (I.A.C.)</div></div>
+        <div class="edu"><div class="t">Perito Mercantil — orientación Informática</div><div class="i">Instituto San Ramón Nonato — <b>Secundario · Graduado</b></div></div>
+      </div>
+
+      <div class="sb-sec">
+        <div class="sec">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8L4 8.8h6.1L12 3z"/></svg></div>
+          <h2>SOFT SKILLS</h2>
+        </div>
+        <div class="chips">
+          <span class="chip">Análisis y resolución</span><span class="chip">Liderazgo</span>
+          <span class="chip">Organización</span><span class="chip">Foco en resultados</span>
+          <span class="chip">Trabajo en equipo</span><span class="chip">Adaptabilidad</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span>Fabrizio Baralla — Curriculum Vitae</span>
+    <b>MERCADO LIBRE 360° · META &amp; GOOGLE ADS · CRO · DESARROLLO · IA</b>
+  </footer>
+</div>
+
+</body>
+</html>
